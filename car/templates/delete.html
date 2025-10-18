@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="container text-center">
+   <form method="post",style="width:50%; margin:auto;">
+    {% csrf_token %}
+    {{form | crispy}}
+    <h3>Are You Sure Wath to delete this</h3>
+    <button class="btn btn-danger">Delete</button>
+   </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="">
+    <div class="card w-75 ">
+        <div class="card-body">
+            <h5 class="card-title">First Name : {{data.first_name}}</h5>
+            <h5 class="card-title">Last Name : {{data.last_name}}</h5>
+            <h5 class="card-title">User Name : {{data.username}}</h5>
+            <p class="card-text">Email :{{data.email}}</p>
+            <p class="card-text">Join_date :{{data.date_joined}}</p>
+
+            <a href="{% url 'editprofile' %}" class="btn btn-primary">Edit Profile</a>
+        </div>
+
+        
+        {% for p in purchase %}
+        <div class="card w-50">
+            <div class="card-body col-10">
+                <img style="width: 25%;" src="{{ p.car.image.url }}" class="card-img-top" alt="Car Image">
+                <h5 class="card-title">Model_Number : {{p.car.model_no}}</h5>
+                <h5 class="card-title">Brand Name :{{p.car.brand_name}}</h5>
+                <h5 class="card-title">Colour : {{p.car.colour}}</h5>
+                <p class="card-text">Details :{{p.car.description}}</p>
+            </div>
+        </div>
+        {% endfor %}
+        
+
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5 ">
+    <div class="row align-items-center">
+        <!-- Text Section -->
+        <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+            <h1 class="display-4 text-primary fw-bold">Welcome To Car Mart</h1>
+            <p class="lead text-warning mb-4">Find Your Ride & Dream Car Today</p>
+
+            {% if request.user.is_authenticated %}
+            <a href="{% url 'addbrand' %}" class="btn btn-primary btn-lg me-2">Add New Brand</a>
+            <a href="{% url 'addcar' %}" class="btn btn-outline-warning btn-lg">Add New Car Model</a>
+            {% endif %}
+        </div>
+
+        <!-- Image Section -->
+        <div class="col-md-6 text-center">
+            <img src="{% static 'homepagephoto.jpg' %}" class="img-fluid rounded shadow-lg" alt="CarPhoto">
+        </div>
+    </div>
+</div>
+
+<div class=" mt-5">
+    <div class="container col-12 shadow p-4 mb-4 bg-white rounded d-flex warp">
+        <b class="mt-3">Filter Base On Brand :</b>
+        {% for i in brands %}
+        <div class="">
+                
+                <a href="{% url 'brand_wise_car' i.slug %}" class="btn btn-info text-decoration-none m-2">{{ i }}</a>
+            
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="col-8 " style="margin: auto;">
+        <h3>Found Result : {{ cars|length }}</h3>
+        <div class="d-flex flex-wrap gap-3">
+            {% if cars %}
+                {% for car in cars %}
+                <div class="card" style="width: 18rem;">
+                   {% if car.image %}
+    <img src="{{ car.image.url }}" class="card-img-top" alt="Car Image">
+{% else %}
+    <img src="{% static 'no_image.jpg' %}" class="card-img-top" alt="No Image">
+{% endif %}
+                    <div class="card-body">
+                        <a href="{% url 'detail' car.id %}" class="text-decoration-none"><h3>{{ car.model_no }}</h3></a>
+                        <h5 class="btn btn-Danger btn-disable text-dark">Brand :{{ car.brand_name }}</h5>
+                        <h5 class="btn btn-secondary text-light">Colour : {{ car.colour }}</h5>
+                        <p class="card-text">{{ car.description|truncatewords:10 }}</p>
+
+                        {% if request.user.is_authenticated %}
+                        <div class="text-center">
+                            <a href="{% url 'editcar' car.id %}" class="btn btn-warning">Edit</a>
+                        <a href="{% url 'delete_car' car.id %}" class="btn btn-danger">Delete</a>
+                        </div>
+                        <!-- <a href="#" class="btn btn-primary">Buy Now</a> -->
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No cars found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
